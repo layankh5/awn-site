@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#194c88">
+    <meta name="description" content="Awn Healthcare — رعاية صحية موثوقة في منزلك">
+    <title>Awn Healthcare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800&family=Manrope:wght@600;700;800&family=Noto+Sans+Arabic:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell" id="app">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="menu-wrapper">
+            <button class="menu-button" id="menu-toggle" type="button" aria-expanded="false" aria-controls="dropdown-menu" aria-label="القائمة">
+              <span class="hamburger-lines" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </span>
+            </button>
+            <div class="dropdown-menu" id="dropdown-menu" role="menu" hidden>
+              <button class="dropdown-item" type="button" role="menuitem" data-screen="services">🩺 <span data-i18n="menuServices">الخدمات الطبية</span></button>
+              <button class="dropdown-item" type="button" role="menuitem" data-quick-service="vitalSigns">💓 <span data-i18n="menuVitals">قياس العلامات الحيوية</span></button>
+              <button class="dropdown-item" type="button" role="menuitem" data-quick-service="injection">💉 <span data-i18n="menuInjection">خدمة الحقن</span></button>
+              <button class="dropdown-item" type="button" role="menuitem" data-screen="requests">📋 <span data-i18n="navRequests">الطلبات</span></button>
+              <button class="dropdown-item" type="button" role="menuitem" data-screen="tracking">📍 <span data-i18n="navTracking">التتبع</span></button>
+              <button class="dropdown-item" type="button" role="menuitem" data-screen="profile">👤 <span data-i18n="navProfile">حسابي</span></button>
+            </div>
+          </div>
+
+          <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+            <button class="desktop-nav-item active" type="button" data-screen="home" data-i18n="navHome">الرئيسية</button>
+            <button class="desktop-nav-item" type="button" data-screen="requests"><span data-i18n="navRequests">الطلبات</span><span class="nav-dot desktop-dot" id="desktop-request-dot" hidden></span></button>
+            <button class="desktop-nav-item" type="button" data-screen="tracking" data-i18n="navTracking">التتبع</button>
+            <button class="desktop-nav-item" type="button" data-screen="profile" data-i18n="navProfile">حسابي</button>
+          </nav>
+
+          <div class="top-actions">
+            <button class="icon-button theme-button" id="theme-toggle" type="button" aria-label="تبديل الوضع الليلي"><span id="theme-icon" aria-hidden="true">☾</span></button>
+            <button class="icon-button language-button" id="language-toggle" type="button" aria-label="تبديل اللغة"><span class="lang-option">EN</span><span class="lang-option active">ع</span></button>
+            <button class="avatar-button" type="button" data-screen="profile" aria-label="الملف الشخصي">س</button>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" tabindex="-1"></main>
+
+      <footer class="site-footer">
+        <div class="page-container footer-inner">
+          <div class="footer-brand">
+            <strong data-i18n="footerOrg">مؤسسة عون للرعاية الصحية — Awn Healthcare</strong>
+            <p data-i18n="footerDesc">رعاية منزلية آمنة وموثوقة مصممة لراحة كبار السن وأسرهم.</p>
+          </div>
+          <div class="footer-contact">
+            <span>📧 info@awnhealthcare.jo</span>
+            <span>📞 +962 6 000 0000</span>
+            <span data-i18n="footerLocation">عمّان، الأردن</span>
+          </div>
+        </div>
+      </footer>
+
+      <nav class="bottom-nav" aria-label="التنقل السفلي">
+        <button class="nav-item active" type="button" data-screen="home"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"></path></svg><span data-i18n="navHome">الرئيسية</span></button>
+        <button class="nav-item" type="button" data-screen="requests"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4.5h6M9 10h6m-6 4h6m-6 4h4"></path></svg><span data-i18n="navRequests">الطلبات</span><span class="nav-dot" id="request-dot" hidden></span></button>
+        <button class="nav-item" type="button" data-screen="tracking"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span data-i18n="navTracking">التتبع</span></button>
+        <button class="nav-item" type="button" data-screen="profile"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><span data-i18n="navProfile">حسابي</span></button>
+      </nav>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
